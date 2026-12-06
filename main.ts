@@ -5,7 +5,9 @@ const LINE =
   "It's already Saturday in Sydney, so this isn't a Friday deploy — " +
   "I'm just shipping dangerously early for Monday.";
 
-if (LINE.length < 1 || LINE.length > 140) {
+// The gate is 1-140 characters of non-whitespace text; fail loudly here
+// rather than write an entry the judge would never see.
+if (LINE.trim().length < 1 || LINE.length > 140) {
   throw new Error(`entry line must be 1-140 characters, got ${LINE.length}`);
 }
 
